@@ -119,6 +119,13 @@ textarea.sm{min-height:70px}
 .hwa{display:flex;gap:8px;margin-top:8px}.hwa input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px}
 .hwa button{flex:none;border:0;background:var(--soft);color:var(--acc);border-radius:12px;width:42px;display:grid;place-items:center;cursor:pointer}
 .hwd{flex:none;border:0;background:transparent;color:var(--mute);padding:4px;cursor:pointer;display:grid;place-items:center}
+#nav button{position:relative}.nb{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.hwc .tag.nw{background:var(--bad);color:#fff;margin-left:6px}.hwnf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.hwnf .b3{flex:none}
+.lnks{padding:4px 16px}.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}.lnk:first-child{border-top:0}
+.lnk b{display:block;font-size:15px}.lnk small{color:var(--mute);font-size:12px}.lnk svg{color:var(--acc)}
+.zbtn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;background:#fff;color:var(--acc);border-radius:14px;padding:12px;font-weight:700;text-decoration:none}
+.lin{display:block;width:100%;box-sizing:border-box;margin-bottom:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}
+.hwi.fut{opacity:.55}.ck:disabled{cursor:default;border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -154,7 +161,7 @@ const GR={1:"İsim, fiil, sıfat + edat",2:"Edat öbekleri",3:"Zaman ve yer edat
 const ic={
 card:'<path d="M3 6h18v12H3z"/><path d="M3 10h18"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',quill:'<path d="M4 4h16v12H8l-4 4z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 l:'<path d="M15 18l-6-6 6-6"/>',r:'<path d="M9 18l6-6-6-6"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0012 2z"/>',
-tap:'<path d="M9 11V5a2 2 0 114 0v6M13 11a2 2 0 114 0v3a6 6 0 01-6 6h-1a6 6 0 01-5-3l-2-4a2 2 0 013-2l2 2"/>',check:'<path d="M20 6L9 17l-5-5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',star:'<path d="M12 2l3 7 7 .6-5.3 4.8 1.6 7.3L12 17.8 5.7 21.7l1.6-7.3L2 9.6 9 9z"/>',
+tap:'<path d="M9 11V5a2 2 0 114 0v6M13 11a2 2 0 114 0v3a6 6 0 01-6 6h-1a6 6 0 01-5-3l-2-4a2 2 0 013-2l2 2"/>',check:'<path d="M20 6L9 17l-5-5"/>',cal:'<path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',star:'<path d="M12 2l3 7 7 .6-5.3 4.8 1.6 7.3L12 17.8 5.7 21.7l1.6-7.3L2 9.6 9 9z"/>',
 reset:'<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/>',home:'<path d="M3 12l9-9 9 9M5 10v10h14V10"/>',spk:'<path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/>',shuf:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',moon:'<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>',
 fold:'<path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/>'};
 const I=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
@@ -170,7 +177,7 @@ const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 const BK="kelime-klasor-yedekler";
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function snap(){try{const L0=JSON.parse(store.getItem(BK)||"[]");const t=today();if(L0.length&&L0[0].d===t)return;L0.unshift({d:t,s:{known:S.known,unk:S.unk,mine:S.mine,score:S.score,tried:S.tried,hw:S.hw,hwx:S.hwx}});store.setItem(BK,JSON.stringify(L0.slice(0,7)))}catch(e){}}
+function snap(){try{const L0=JSON.parse(store.getItem(BK)||"[]");const t=today();if(L0.length&&L0[0].d===t)return;L0.unshift({d:t,s:{known:S.known,unk:S.unk,mine:S.mine,score:S.score,tried:S.tried,hw:S.hw,hwx:S.hwx,hwSeen:S.hwSeen,att:S.att,lnk:S.lnk}});store.setItem(BK,JSON.stringify(L0.slice(0,7)))}catch(e){}}
 function backups(){try{return JSON.parse(store.getItem(BK)||"[]")}catch(e){return []}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let ALL=[];
@@ -344,7 +351,7 @@ function head(){
  const n=S.view==="study"?L.length:0;
  const tabs=[["cards","card","Kartlar"],["fill","pen","Test"],["write","quill","Cümle"],["stats","chart","İlerleme"]];
  if(S.f==="mine")tabs.push(["add","plus","Ekle"]);
- const navB=(a,v,i,l,on)=>`<button class="${on?"on":""}" data-a="${a}" data-v="${v}">${I(i,22)}${l}</button>`;
+ const navB=(a,v,i,l,on)=>{const b=v==="hw"&&!on?hwNew().length:0;return `<button class="${on?"on":""}" data-a="${a}" data-v="${v}">${I(i,22)}${l}${b?`<span class="nb">${b}</span>`:""}</button>`};
  if(S.view==="study"){
   const [all,k]=cnt(S.f);
   $("#hd").innerHTML=`<div class="hdl"><button class="back" data-a="home">${I("l",16)}</button><div style="min-width:0"><h1>${esc(fname(S.f))}</h1><div class="sub">${S.tab==="add"?all+" kelime":n?`Kelime ${ci()+1} / ${n}`:"0 kelime"}</div></div></div><span class="hd"><button class="pill ${S.shuf?"on":""}" data-a="shuf">${I("shuf",15)}${S.shuf?" Karışık":" Sıralı"}</button><span class="pill">${I("star",14)} ${k}/${all}</span></span>`;
@@ -353,7 +360,8 @@ function head(){
   $("#nav").innerHTML=tabs.map(([t,i,l])=>navB("tab",t,i,l,S.tab===t)).join("")+navB("nav","hw","list","Ödevler",0);
  }else{
   $("#barw").style.display="none";
-  if(S.view==="home"||S.view==="hw"){$("#nav").style.display="";$("#nav").innerHTML=navB("nav","home","fold","Klasörler",S.view==="home")+navB("nav","hw","list","Ödevler",S.view==="hw")}else{$("#nav").style.display="none";$("#nav").innerHTML=""}
+  if(S.view==="home"||S.view==="hw"||S.view==="ders"){$("#nav").style.display="";$("#nav").innerHTML=navB("nav","home","fold","Klasörler",S.view==="home")+navB("nav","hw","list","Ödevler",S.view==="hw")+navB("nav","ders","cal","Ders",S.view==="ders")}else{$("#nav").style.display="none";$("#nav").innerHTML=""}
+  if(S.view==="ders"){$("#hd").innerHTML=`<div><h1>Ders</h1><div class="sub">Salı ve Cuma · 21.30</div></div><button class="pill" data-a="theme">${I("moon",15)}</button>`;return}
   if(S.view==="hw"){const d=today(),o=HW.filter(h=>h.given<=d&&hwDone(h)<hwIt(h).length).length;$("#hd").innerHTML=`<div><h1>Ödevler</h1><div class="sub">${o?o+" açık ödev":"Açık ödev yok"}</div></div><button class="pill" data-a="theme">${I("moon",15)}</button>`;return}
   if(S.view==="theme"&&S.f==="gr")$("#hd").innerHTML=`<div class="hdl"><button class="back" data-a="home">${I("l",16)}</button><div><h1>Gramer kalıpları</h1><div class="sub">YDS-YÖKDİL Gramer Tekrarı</div></div></div>`;
   else if(S.view==="theme"&&S.f==="ek")$("#hd").innerHTML=`<div class="hdl"><button class="back" data-a="home">${I("l",16)}</button><div><h1>Ek YDS kelimeleri</h1><div class="sub">Listelerde olup ana listede olmayanlar</div></div></div>`;
@@ -373,21 +381,49 @@ const HW=(()=>{const out=[];
  return out.sort((a,b)=>a.due.localeCompare(b.due)||a.kind.localeCompare(b.kind,"tr"))})();
 if(!S.hw||typeof S.hw!=="object")S.hw={};
 if(!S.hwx||typeof S.hwx!=="object")S.hwx={};
+if(!Array.isArray(S.hwSeen))S.hwSeen=HW.filter(h=>h.given<today()).map(h=>h.id);
+const hwNew=()=>HW.filter(h=>h.given<=today()&&!S.hwSeen.includes(h.id));
+const canNotif=()=>{try{return "Notification"in window&&"serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!!document.querySelector("link[rel=manifest]")}catch(e){return false}};
+function hwBadge(){const n=hwNew().length;try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+async function hwPerm(){try{const p=await Notification.requestPermission();if(p==="granted"){const r=await navigator.serviceWorker.ready;if(r.periodicSync){try{await r.periodicSync.register("odev",{minInterval:6*3600*1000})}catch(e){}}}}catch(e){}render()}
 const hwIt=h=>h.items.concat((S.hwx[h.id]||[]).map(x=>({id:x.id,l:x.l,own:1})));
 const hwDone=h=>hwIt(h).filter(x=>S.hw[x.id]).length;
 function hwCard(h,late){const its=hwIt(h),k=hwDone(h),n=its.length,ok=k===n;
- return `<div class="card hwc ${ok?"done":""}"><div class="hwh"><div><span class="tag ${h.kind==="Çıkmış soru"?"cs":""}">${esc(h.kind)}</span><b>${esc(h.title)}</b><div class="sub ${late&&!ok?"late":""}">Son gün: ${fdt(h.due)}</div></div><span class="hwn">${k}/${n}</span></div>
+ return `<div class="card hwc ${ok?"done":""}"><div class="hwh"><div><span class="tag ${h.kind==="Çıkmış soru"?"cs":""}">${esc(h.kind)}</span>${(T.hwNewIds||[]).includes(h.id)?`<span class="tag nw">Yeni</span>`:""}<b>${esc(h.title)}</b><div class="sub ${late&&!ok?"late":""}">Son gün: ${fdt(h.due)}</div></div><span class="hwn">${k}/${n}</span></div>
  <div class="mb"><i style="width:${k/n*100}%"></i></div>
  ${its.map(x=>`<div class="hwi"><button class="ck ${S.hw[x.id]?"on":""}" data-a="hwc" data-v="${esc(x.id)}" aria-label="Tamamlandı">${S.hw[x.id]?I("check",16):""}</button><span class="${S.hw[x.id]?"st":""}" data-a="hwc" data-v="${esc(x.id)}">${esc(x.l)}</span>${x.f?`<button class="hwk" data-a="hwOpen" data-v="${x.f}">Kelimeler${I("r",14)}</button>`:""}${x.own?`<button class="hwd" data-a="hwDel" data-v="${esc(h.id)}|${esc(x.id)}" aria-label="Sil">${I("x",16)}</button>`:""}</div>`).join("")}
  ${h.kind==="Çıkmış soru"?`<div class="hwa"><input id="hx-${h.id}" data-hw="${h.id}" maxlength="80" placeholder="Ek ödev ekle (ör. 2020 sınavı ${esc(h.title)})"><button data-a="hwAdd" data-v="${h.id}">${I("plus",18)}</button></div>`:""}</div>`}
 function hwAdd(h){const el=document.getElementById("hx-"+h);const t=el&&el.value.trim();if(!t)return;(S.hwx[h]=S.hwx[h]||[]).push({id:"x"+Date.now(),l:t});save();render()}
 document.addEventListener("keydown",ev=>{const el=ev.target;if(ev.key==="Enter"&&el&&el.dataset&&el.dataset.hw){ev.preventDefault();hwAdd(el.dataset.hw)}});
+
+const LNK0={zoom:"",kayit:"",mat:""};
+const LS=[["2026-12-01","Gramer tekrarı"],["2026-12-04","Gramer tekrarı"]].concat(HWM.map(([d,n])=>[d,n+" metinleri"]),HWC.map(([d,r])=>[d,"Çıkmış soru · "+r+". sorular"])).sort((a,b)=>a[0].localeCompare(b[0]));
+if(!S.att||typeof S.att!=="object")S.att={};
+if(!S.lnk||typeof S.lnk!=="object")S.lnk={};
+const lnk=k=>S.lnk[k]||LNK0[k];
+function icsDl(){const z=lnk("zoom");const f=d=>d.replace(/-/g,"");const L0=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kelime Calisma//TR","CALSCALE:GREGORIAN"];
+ for(const [d,t] of LS)L0.push("BEGIN:VEVENT","UID:ders-"+d+"@kelime-calisma","DTSTAMP:20261201T000000Z","DTSTART:"+f(d)+"T183000Z","DTEND:"+f(d)+"T193000Z","SUMMARY:YDS dersi: "+t,(z?"URL:"+z:""),"DESCRIPTION:"+(z?"Canlı ders: "+z:"YDS canlı dersi"),"BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:YDS dersi 1 saat sonra","END:VALARM","END:VEVENT");
+ L0.push("END:VCALENDAR");const b=new Blob([L0.filter(Boolean).join("\r\n")],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="yds-dersleri.ics";document.body.appendChild(a);a.click();a.remove()}
+function dersV(){const d=today();
+ const nx=LS.find(x=>x[0]>=d);const past=LS.filter(x=>x[0]<=d);const k=past.filter(x=>S.att[x[0]]).length;
+ const lr=(k0,t,sub)=>{const u=lnk(k0);return u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener"><span><b>${t}</b><small>${sub}</small></span>${I("r",18)}</a>`:""};
+ const links=lr("zoom","Canlı ders","Zoom")+lr("kayit","Ders kayıtları","Google Drive")+lr("mat","İlave materyal","Google Drive");
+ return `${nx?`<div class="week"><b style="font-size:17px">Sıradaki ders</b><div class="sub">${fdt(nx[0])} · 21.30–22.30</div><div style="font-size:18px;font-weight:700;margin-top:6px">${esc(nx[1])}</div>${lnk("zoom")?`<a class="zbtn" href="${esc(lnk("zoom"))}" target="_blank" rel="noopener">${I("r",18)}Derse katıl</a>`:""}</div>`:""}
+ <div class="sec">Bağlantılar</div>
+ ${links?`<div class="card lnks">${links}</div>`:""}
+ ${T.lnkEd||!links?`<div class="card"><div class="sub" style="margin-bottom:8px">Bağlantıları buraya yapıştır. Sadece bu cihazda saklanır.</div>
+ <input class="lin" id="l-zoom" placeholder="Canlı ders (Zoom) bağlantısı" value="${esc(S.lnk.zoom||"")}"><input class="lin" id="l-kayit" placeholder="Ders kayıtları bağlantısı" value="${esc(S.lnk.kayit||"")}"><input class="lin" id="l-mat" placeholder="İlave materyal bağlantısı" value="${esc(S.lnk.mat||"")}">
+ <div class="row"><button class="b1" data-a="lnkSave">Kaydet</button></div></div>`:`<button class="b2" style="width:100%" data-a="lnkEd">Bağlantıları düzenle</button>`}
+ <div class="card hwnf" style="margin-top:12px"><div><b>Ders hatırlatıcısı</b><div class="sub">Bütün dersleri takvimine ekler; her dersten 1 saat önce takvim uygulaman hatırlatır.</div></div><button class="b3" data-a="ics">Ekle</button></div>
+ <div class="sec">Yoklama</div><div class="sub" style="margin-bottom:8px">Katıldığın derse tik at. Katıldığım dersler: <b>${k} / ${past.length}</b></div>
+ <div class="card">${LS.filter((x,i)=>T.attAll||x[0]<=d||LS.findIndex(y=>y[0]>d)+1>i).map(([dd,t])=>{const f=dd>d,on=!!S.att[dd];return `<div class="hwi ${f?"fut":""}"><button class="ck ${on?"on":""}" ${f?"disabled":""} data-a="att" data-v="${dd}" aria-label="Katıldım">${on?I("check",16):""}</button><span ${f?"":`data-a="att" data-v="${dd}"`}><b style="font-size:14px;display:inline">${fdt(dd)}</b><br><small class="sub">${esc(t)}</small></span></div>`}).join("")}</div>${LS.some(x=>x[0]>d)?`<button class="b2" style="width:100%;margin-top:8px" data-a="attAll">${T.attAll?"Gelecek dersleri gizle":"Bütün dersleri göster"}</button>`:""}`}
 function hwV(){const d=today();
+ const nb=canNotif()&&Notification.permission==="default"?`<div class="card hwnf"><div><b>Yeni ödev bildirimleri</b><div class="sub">Yeni ödev verildiğinde haber verilsin.</div></div><button class="b3" data-a="hwPerm">Aç</button></div>`:"";
  const late=HW.filter(h=>h.due<d&&hwDone(h)<hwIt(h).length);
  const now=HW.filter(h=>h.given<=d&&h.due>=d);
  const next=HW.filter(h=>h.given>d).slice(0,2);
  const past=HW.filter(h=>h.due<d&&hwDone(h)===hwIt(h).length);
- let h="";
+ let h=nb;
  if(late.length)h+=`<div class="sec">Gecikenler</div>`+late.map(x=>hwCard(x,1)).join("");
  h+=`<div class="sec">Bu haftanın ödevleri</div>`+(now.length?now.map(x=>hwCard(x)).join(""):`<div class="card empty">Şu an açık ödev yok.</div>`);
  if(next.length)h+=`<div class="sec">Sıradaki ödevler</div><div class="sub" style="margin-bottom:8px">Derste verilince bu haftanın ödevlerine geçer.</div>`+next.map(x=>`<div class="card hwc soon"><span class="tag ${x.kind==="Çıkmış soru"?"cs":""}">${esc(x.kind)}</span><b>${esc(x.title)}</b><div class="sub">Verilecek: ${fdt(x.given)} · Son gün: ${fdt(x.due)}</div></div>`).join("");
@@ -434,18 +470,18 @@ function modal(){if(!T.modal)return "";const m=T.modal;return `<div class="modal
 function render(){
  head();
  let h;
- if(S.view==="home")h=homeV();else if(S.view==="hw")h=hwV();else if(S.view==="theme")h=S.f==="ek"?ekV():S.f==="gr"?grV():themeV();
+ if(S.view==="home")h=homeV();else if(S.view==="hw")h=hwV();else if(S.view==="ders")h=dersV();else if(S.view==="theme")h=S.f==="ek"?ekV():S.f==="gr"?grV():themeV();
  else{
   const top=`<label class="tog"><input type="checkbox" id="on" ${S.onlyNew?"checked":""}>Sadece bilmediklerimi göster</label><div style="height:10px"></div>`;
   h=(S.tab==="add"&&S.f==="mine")?addTab():top+({cards,fill:quiz,write,stats})[S.tab]();
  }
  $("#app").innerHTML=h+modal();
 }
-function doCopy(){const txt=JSON.stringify({v:1,known:S.known,unk:S.unk,mine:S.mine,score:S.score,tried:S.tried,hw:S.hw,hwx:S.hwx});
+function doCopy(){const txt=JSON.stringify({v:1,known:S.known,unk:S.unk,mine:S.mine,score:S.score,tried:S.tried,hw:S.hw,hwx:S.hwx,att:S.att});
  const ok=()=>{T.msg="Yedek kopyalandı. Bir yere yapıştırıp saklayabilirsin.";render()};
  try{navigator.clipboard.writeText(txt).then(ok,()=>{$("#imp").value=txt;T.msg="Otomatik kopyalanamadı: yedek metni kutuya yazıldı, oradan kopyalayabilirsin.";const v=txt;render();$("#imp").value=v})}catch(e){$("#imp").value=txt}}
 function doImp(){try{const x=JSON.parse($("#imp").value);if(!x||!Array.isArray(x.known))throw 0;
- const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])];S.known=un(S.known,x.known);S.unk=un(S.unk,x.unk);if(x.hw&&typeof x.hw==="object")Object.assign(S.hw,x.hw);if(x.hwx&&typeof x.hwx==="object")for(const k in x.hwx){const ids=new Set((S.hwx[k]||[]).map(y=>y.id));S.hwx[k]=(S.hwx[k]||[]).concat((x.hwx[k]||[]).filter(y=>y&&y.id&&y.l&&!ids.has(y.id)))}
+ const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])];S.known=un(S.known,x.known);S.unk=un(S.unk,x.unk);if(x.hw&&typeof x.hw==="object")Object.assign(S.hw,x.hw);if(x.att&&typeof x.att==="object")Object.assign(S.att,x.att);if(x.hwx&&typeof x.hwx==="object")for(const k in x.hwx){const ids=new Set((S.hwx[k]||[]).map(y=>y.id));S.hwx[k]=(S.hwx[k]||[]).concat((x.hwx[k]||[]).filter(y=>y&&y.id&&y.l&&!ids.has(y.id)))}
  const ids=new Set(S.mine.map(m=>m.id));for(const m of x.mine||[])if(m&&m.w&&m.tr&&!ids.has(m.id))S.mine.push({id:String(m.id||Date.now()),w:String(m.w),tr:String(m.tr),ex:String(m.ex||""),note:String(m.note||""),at:m.at||""});
  rebuild();save();T.msg="Yedek yüklendi ve mevcut ilerlemeyle birleştirildi.";render()}catch(e){T.msg="Hata: yedek metni okunamadı. Tamamını kopyaladığından emin ol.";render()}}
 let SW=null,DRG=false;
@@ -460,10 +496,16 @@ document.addEventListener("click",ev=>{
  ({
   go:()=>go(+v),next:()=>go(1),tab:()=>{T.msg="";setTab(v)},flip:()=>{T.flip=!T.flip;render()},speak:()=>{ev.stopPropagation();speak(cur().w)},
   sw:()=>mark(+v),vtest:()=>speak("achieve"),tog,star,chk,chkS,pick:()=>pick(+v),shuf,home,open:()=>openF(v),study:()=>study(v),
-  nav:()=>{S.view=v==="hw"?"hw":"home";if(v!=="hw")S.f=null;clr();save();render();scrollTo(0,0)},
+  nav:()=>{S.view=v==="hw"?"hw":v==="ders"?"ders":"home";if(v==="hw"){T.hwNewIds=hwNew().map(h=>h.id);S.hwSeen=[...new Set(S.hwSeen.concat(T.hwNewIds))];hwBadge()}if(v==="home")S.f=null;clr();save();render();scrollTo(0,0)},
   hwc:()=>{if(S.hw[v])delete S.hw[v];else S.hw[v]=1;save();render()},
   hwAdd:()=>hwAdd(v),
   hwDel:()=>{const [h,id]=v.split("|");S.hwx[h]=(S.hwx[h]||[]).filter(x=>x.id!==id);delete S.hw[id];save();render()},
+  att:()=>{if(!v||v>today())return;if(S.att[v])delete S.att[v];else S.att[v]=1;save();render()},
+  attAll:()=>{T.attAll=!T.attAll;render()},
+  lnkEd:()=>{T.lnkEd=true;render()},
+  lnkSave:()=>{for(const k of ["zoom","kayit","mat"]){const x=($("#l-"+k).value||"").trim();if(x&&/^https:\/\//.test(x))S.lnk[k]=x;else delete S.lnk[k]}T.lnkEd=false;save();render()},
+  ics:()=>icsDl(),
+  hwPerm:()=>hwPerm(),
   hwAll:()=>{T.hwAll=!T.hwAll;render()},
   hwOpen:()=>openF(v),
   setWeek:()=>{S.week=S.week===+v?null:+v;save();render()},
@@ -475,7 +517,7 @@ document.addEventListener("click",ev=>{
   askReset:()=>{T.modal={t:"Bu klasörün ilerlemesi sıfırlansın mı?",d:"Bu klasördeki kelimelerin “biliyorum” işaretleri kaldırılır. Eklediğin kelimeler silinmez.",y:"Sıfırla",f:()=>{const ws=new Set(ALL.filter(x=>inF(x,S.f)).map(x=>x.w));S.known=S.known.filter(w=>!ws.has(w));S.pos[S.f]=0;mkList()}};render()},
   askDel:()=>{const m=S.mine.find(x=>x.id===v);if(!m)return;T.modal={t:`“${m.w}” silinsin mi?`,d:"Bu kelime kendi listenden kaldırılır.",y:"Sil",f:()=>{S.mine=S.mine.filter(x=>x.id!==v);rebuild();mkList()}};render()},
   mNo:()=>{T.modal=null;render()},mYes:()=>{const f=T.modal&&T.modal.f;T.modal=null;f&&f();save();render()},
-  askRest:()=>{const b=backups()[+v];if(!b)return;T.modal={t:b.d+" tarihli yedek yüklensin mi?",d:"Şu anki ilerlemenin yerine bu yedekteki ilerleme gelir.",y:"Geri yükle",f:()=>{Object.assign(S,{known:b.s.known||[],unk:b.s.unk||[],mine:b.s.mine||[],score:b.s.score||0,tried:b.s.tried||0,hw:b.s.hw||S.hw,hwx:b.s.hwx||S.hwx});rebuild();T.msg="Yedek geri yüklendi."}};render()},
+  askRest:()=>{const b=backups()[+v];if(!b)return;T.modal={t:b.d+" tarihli yedek yüklensin mi?",d:"Şu anki ilerlemenin yerine bu yedekteki ilerleme gelir.",y:"Geri yükle",f:()=>{Object.assign(S,{known:b.s.known||[],unk:b.s.unk||[],mine:b.s.mine||[],score:b.s.score||0,tried:b.s.tried||0,hw:b.s.hw||S.hw,hwx:b.s.hwx||S.hwx,att:b.s.att||S.att,lnk:b.s.lnk||S.lnk});rebuild();T.msg="Yedek geri yüklendi."}};render()},
   copy:doCopy,imp:doImp
  })[a]?.();
 });
@@ -493,7 +535,8 @@ document.addEventListener("keydown",ev=>{
 document.addEventListener("submit",ev=>{if(ev.target.id==="addf")addWord(ev)});
 if(S.view==="study"&&S.f)mkList();
 if(S.view!=="home"&&!S.f)S.view="home";
-snap();render();
+if(location.hash==="#odevler"){S.view="hw";T.hwNewIds=hwNew().map(h=>h.id);S.hwSeen=[...new Set(S.hwSeen.concat(T.hwNewIds))];try{history.replaceState(null,"",location.pathname)}catch(e){}}
+snap();render();hwBadge();
 }
 
 </script>

@@ -46,6 +46,8 @@ Alttaki menüden **Ödevler** sayfasına geçilir. Ödevler ders takvimine göre
 - **Makale okuma:** Salı dersinde işlenen temanın metinleri, bir sonraki Salı dersine kadar. Her metnin yanındaki **Kelimeler** düğmesi o metnin kelime klasörünü açar.
 - **Çıkmış soru:** Cuma dersinde işlenen soru aralığı, 2025, 2024, 2023, 2022 ve 2021 sınavlarında bir sonraki Cuma dersine kadar.
 
+Yeni ödev verildiğinde alttaki **Ödevler** düğmesinde kırmızı bir sayı çıkar. Ödevler sayfasındaki **Yeni ödev bildirimleri → Aç** ile telefon bildirimi de açılabilir. Bildirim yalnızca Android'de, ana ekrana eklenmiş uygulamada çalışır ve telefon onu ders saatinden biraz sonra gösterebilir.
+
 Çıkmış soru kartlarının altındaki kutuya yazarak kendi ek ödevini (ör. fazladan bir sınav) ekleyebilirsin; eklediklerin yanındaki × ile silinir. Yapılan her ödevin yanındaki kutuya dokunarak tik atılır. Süresi geçip bitmemiş ödevler **Gecikenler** başlığında, sıradaki iki ödev de **Sıradaki ödevler** başlığında görünür.
 
 ### Diğer sekmeler
@@ -53,19 +55,20 @@ Alttaki menüden **Ödevler** sayfasına geçilir. Ödevler ders takvimine göre
 - **Cümle:** Kelimeyle kendi cümleni yazma alıştırması.
 - **İlerleme:** Kaç kelime bildiğin, yedekler ve ses ayarı.
 
+### Ders
+Alttaki menüdeki **Ders** sayfasında sıradaki dersin günü, saati ve konusu görünür.
+- **Bağlantılar:** Canlı ders (Zoom), ders kayıtları ve ilave materyal bağlantılarını bir kez yapıştırıp **Kaydet**'e bas. Bağlantılar yalnızca kendi cihazında saklanır. Sonra **Derse katıl** düğmesiyle doğrudan derse girebilirsin.
+- **Ders hatırlatıcısı:** **Ekle**'ye basınca bütün dersler telefonunun takvimine eklenir. Takvim uygulaman her dersten 1 saat önce hatırlatır.
+- **Yoklama:** Katıldığın derse tik at. Kaç derse katıldığın sayfanın üstünde görünür.
+
 ## Kayıt ve yedek
-- Hiçbir hesap ya da üyelik gerekmez. İlerlemen ve ödev tikleri yalnızca kendi cihazında, tarayıcının hafızasında saklanır.
+- Hiçbir hesap ya da üyelik gerekmez. İlerlemen, ödev ve yoklama tikleri yalnızca kendi cihazında, tarayıcının hafızasında saklanır.
 - Her işaretleme anında kaydedilir. Uygulama ayrıca her gün bir yedek alır ve son 7 günün yedeğini tutar. Yedekler **İlerleme** sekmesinden geri yüklenebilir.
 - Uygulamayı silmek ya da tarayıcı verilerini temizlemek ilerlemeyi de siler.
 - Telefondaki ve bilgisayardaki ilerleme birbirinden ayrıdır.
 
 ## Ses İngilizce okumuyorsa
 Ses, cihazın kendi konuşma motorundan gelir. **İlerleme** sekmesinden İngilizce bir ses seç ve **Dene** düğmesiyle kontrol et. Listede İngilizce ses yoksa telefonun ayarlarından İngilizce metin okuma sesi indirmek gerekir.
-
-## Güncelleme (repoyu yönetenler için)
-1. Değişen dosyaları (`index.html`, `sw.js`…) repoda **Add file > Upload files** ile yükleyip **Commit changes**'e bas. Aynı adlı dosyalar eskilerinin yerine geçer.
-2. GitHub Pages birkaç dakika içinde yeni sürümü yayınlar.
-3. Kullanıcılar uygulamayı internete bağlıyken açınca yeni sürüm yüklenir. Değişiklik görünmezse uygulamayı kapatıp yeniden açmak yeterli.
 
 ## Dosyalar
 | Dosya | Görevi |
